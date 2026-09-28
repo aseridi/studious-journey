@@ -1,0 +1,55 @@
+[build]
+  command = "npm run verify && npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  directory = "netlify/functions"
+
+[functions."scheduled-notifications"]
+  schedule = "*/15 * * * *"
+
+[context.production]
+  command = "npm run verify && npm run build"
+
+[context.production.environment]
+  NEXT_PUBLIC_ENVIRONMENT = "production"
+
+[context.branch-deploy]
+  command = "npm run verify && npm run build"
+
+[context.branch-deploy.environment]
+  NEXT_PUBLIC_ENVIRONMENT = "staging"
+
+[context.deploy-preview]
+  command = "npm run verify && npm run build"
+
+[context.deploy-preview.environment]
+  NEXT_PUBLIC_ENVIRONMENT = "staging"
+
+[[context.branch-deploy.headers]]
+  for = "/*"
+  [context.branch-deploy.headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[context.deploy-preview.headers]]
+  for = "/*"
+  [context.deploy-preview.headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+
+    X-Frame-Options = "DENY"
+
+    X-Content-Type-Options = "nosniff"
+
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+    Cross-Origin-Opener-Policy = "same-origin"
